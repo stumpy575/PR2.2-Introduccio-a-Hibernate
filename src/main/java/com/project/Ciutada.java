@@ -28,7 +28,8 @@ public class Ciutada {
     private int edat;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "ciutat_id", nullable = false)
+    // nullable = true: el Main crea els ciutadans abans d'assignar-los a cap ciutat.
+    @JoinColumn(name = "ciutat_id", nullable = true)
     private Ciutat ciutat;
 
     public Ciutada() {

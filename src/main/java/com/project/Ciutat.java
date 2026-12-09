@@ -44,6 +44,17 @@ public class Ciutat implements Serializable {
         this.nom = nom;
     }
     
+    @Override
+    public String toString() {
+        StringBuilder noms = new StringBuilder();
+        for (Ciutada c : ciutadans) {
+            if (noms.length() > 0) noms.append(", ");
+            noms.append(c.getNom()).append(" ").append(c.getCognom());
+        }
+        return ciutatId + ": " + nom + " (" + pais + "), poblacio=" + poblacio
+                + ", ciutadans=[" + noms + "]";
+    }
+
     public Long getCiutatId() {
         return ciutatId;
     }
